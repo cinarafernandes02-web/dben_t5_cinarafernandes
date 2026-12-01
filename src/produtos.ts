@@ -140,6 +140,10 @@ export async function cadastrarProdutoBanco(
     produto: Produto
 ): Promise<Produto> {
 
+    if (produto.categoria.trim() === "") {
+        throw new Error("A categoria não pode ficar vazia.");
+    }
+
     if (produto.nome.trim() === "") {
         throw new Error("O nome não pode ficar vazio.");
     }
@@ -154,7 +158,7 @@ export async function cadastrarProdutoBanco(
 
     const resultado = await conexao.query(
         "INSERT INTO produtos (nome, categoria, preco, estoque) VALUES ($1, $2, $3, $4) RETURNING id, nome, categoria, preco, estoque",
-        [produto.nome, produto.categoria, produto.preco, produto.estoque]
+        [produto.nome.trim(), produto.categoria.trim(), produto.preco, produto.estoque]
     );
 
     return {
@@ -183,7 +187,7 @@ export async function atualizarProdutoBanco(
 
     const resultado = await conexao.query(
         "UPDATE produtos SET nome = $1, categoria = $2, preco = $3, estoque = $4 WHERE id = $5 RETURNING id, nome, categoria, preco, estoque",
-        [produto.nome, produto.categoria, produto.preco, produto.estoque, id]
+        [produto.nome.trim(), produto.categoria.trim(), produto.preco, produto.estoque, id]
     );
 
     if (resultado.rows.length === 0) {
