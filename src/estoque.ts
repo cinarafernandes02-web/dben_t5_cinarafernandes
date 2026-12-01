@@ -1,9 +1,14 @@
+
 import { conexao } from "./config/database";
 
 export async function registrarEntradaEstoqueBanco(
     produtoId: number,
     quantidade: number
 ): Promise<void> {
+
+    if (!Number.isInteger(produtoId) || produtoId <= 0) {
+        throw new Error("O ID do produto deve ser um número inteiro maior que zero.");
+    }
 
     if (!Number.isInteger(quantidade) || quantidade <= 0) {
         throw new Error("A quantidade deve ser um número inteiro maior que zero.");
@@ -38,10 +43,15 @@ export async function registrarEntradaEstoqueBanco(
         banco.release();
     }
 }
+
 export async function registrarSaidaEstoqueBanco(
     produtoId: number,
     quantidade: number
 ): Promise<void> {
+
+    if (!Number.isInteger(produtoId) || produtoId <= 0) {
+        throw new Error("O ID do produto deve ser um número inteiro maior que zero.");
+    }
 
     if (!Number.isInteger(quantidade) || quantidade <= 0) {
         throw new Error("A quantidade deve ser um número inteiro maior que zero.");
@@ -79,7 +89,7 @@ export async function registrarSaidaEstoqueBanco(
 
 export async function listarMovimentacoesEstoqueBanco() {
     const resultado = await conexao.query(
-        `SELECT 
+        `SELECT
             e.id,
             e.produto_id,
             p.nome AS produto,
