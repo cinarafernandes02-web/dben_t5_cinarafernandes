@@ -22,7 +22,7 @@ export async function listarClientesBanco(): Promise<Cliente[]> {
 export async function cadastrarClienteBanco(
     nome: string,
     email: string
-): Promise<Cliente> {
+   ): Promise<Cliente> {
 
     if (nome.trim() === "") {
         throw new Error("O nome do cliente não pode ficar vazio.");
@@ -32,9 +32,11 @@ export async function cadastrarClienteBanco(
         throw new Error("O email do cliente não pode ficar vazio.");
     }
 
+    const emailNormalizado = email.trim().toLowerCase();
+
     const clienteExistente = await conexao.query(
         "SELECT id FROM clientes WHERE email = $1",
-        [email]
+        [emailNormalizado]
     );
 
     if (clienteExistente.rows.length > 0) {
@@ -43,7 +45,7 @@ export async function cadastrarClienteBanco(
 
     const resultado = await conexao.query(
         "INSERT INTO clientes (nome, email) VALUES ($1, $2) RETURNING id, nome, email",
-        [nome, email]
+        [nome.trim(), emailNormalizado]
     );
 
     return resultado.rows[0];
@@ -88,9 +90,11 @@ export async function atualizarClienteBanco(
         throw new Error("Cliente não encontrado.");
     }
 
+    const emailNormalizado = email.trim().toLowerCase();
+
     const emailExistente = await conexao.query(
         "SELECT id FROM clientes WHERE email = $1 AND id <> $2",
-        [email, id]
+        [emailNormalizado, id]
     );
 
     if (emailExistente.rows.length > 0) {
@@ -99,7 +103,7 @@ export async function atualizarClienteBanco(
 
     const resultado = await conexao.query(
         "UPDATE clientes SET nome = $1, email = $2 WHERE id = $3 RETURNING id, nome, email",
-        [nome, email, id]
+        [nome.trim(), emailNormalizado, id]
     );
 
     return resultado.rows[0];
