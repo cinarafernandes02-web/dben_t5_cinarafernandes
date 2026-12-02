@@ -45,9 +45,10 @@ async function executarSistema() {
 
         if (!cliente) {
             cliente = await cadastrarClienteBanco(
-                "Cliente Demonstração",
-                "cliente.demo@papelaria.com"
-            );
+             "Cliente Demonstração",
+             "cliente.demo@papelaria.com",
+             "52998224725"
+);
         }
 
         console.log("\n1. Cliente:");

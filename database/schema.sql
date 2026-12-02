@@ -2,7 +2,8 @@
 CREATE TABLE clientes (
     id SERIAL PRIMARY KEY,
     nome VARCHAR NOT NULL,
-    email VARCHAR NOT NULL UNIQUE
+    email VARCHAR NOT NULL UNIQUE,
+    cpf VARCHAR(11) NOT NULL UNIQUE
 );
 
 -- Tabela de produtos

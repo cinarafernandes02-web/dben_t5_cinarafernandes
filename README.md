@@ -20,7 +20,7 @@ O projeto permite gerenciar clientes, produtos, estoque, carrinho, pedidos e pag
 
 ## 3. Funcionalidades
 
-- Cadastro, consulta, atualização e remoção de clientes.
+- Cadastro, consulta, atualização e remoção de clientes, com CPF obrigatório e único.
 - Cadastro, consulta, atualização e remoção de produtos.
 - Busca de produtos por ID, nome e categoria.
 - Gerenciamento do carrinho com cálculo de subtotais.
@@ -38,7 +38,7 @@ O projeto utiliza PostgreSQL e possui seis tabelas:
 
 | Tabela | Finalidade |
 |---|---|
-| `clientes` | Armazena os dados dos clientes. |
+| `clientes` | Armazena nome, e-mail e CPF dos clientes, com e-mail e CPF únicos. |
 | `produtos` | Armazena os produtos e seus estoques. |
 | `pedidos` | Registra os pedidos realizados. |
 | `estoque` | Registra as movimentações de estoque. |
@@ -145,6 +145,18 @@ O arquivo `src/main.ts` apresenta a execução das principais funcionalidades do
 
 A execução utiliza dados de demonstração armazenados no PostgreSQL.
 
+### Exemplo de resultado da execução
+
+Durante a demonstração, foram verificadas as seguintes operações:
+
+- Criação de pedido com sucesso.
+- Rejeição de pedido por estoque insuficiente.
+- Cancelamento de pedido e restauração do estoque.
+- Registro de pagamento com sucesso.
+- Exibição dos pagamentos cadastrados.
+
+Os identificadores e valores apresentados podem variar conforme os dados existentes no banco de dados.
+
 ## 9. Validações
 
 O projeto possui validações para evitar operações inválidas, como:
@@ -152,6 +164,7 @@ O projeto possui validações para evitar operações inválidas, como:
 - IDs inválidos.
 - Quantidades e valores incorretos.
 - Cadastro de clientes com e-mails duplicados.
+- CPF obrigatório, com 11 números e sem duplicidade entre clientes.
 - Pedidos sem itens.
 - Pedidos com estoque insuficiente.
 - Pagamentos com valores diferentes do total do pedido.
