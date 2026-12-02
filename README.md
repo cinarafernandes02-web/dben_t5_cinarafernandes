@@ -119,9 +119,11 @@ PAPELARIA-CRIATIVA/
 │   ├── produtos.ts
 │   ├── relatorios.ts
 │   ├── types.ts
+│   ├── teste-cadastro-clientes.ts
 │   ├── teste-clientes.ts
 │   ├── teste-conexao.ts
-│   └── teste-pagamentos.ts
+│   ├── teste-pagamentos.ts
+│   └── teste-produtos.ts
 │
 ├── .env (criado localmente; não enviado ao GitHub)
 ├── .gitignore
@@ -170,6 +172,7 @@ O projeto possui validações para evitar operações inválidas, como:
 - Pagamentos com valores diferentes do total do pedido.
 - Formas de pagamento não permitidas.
 - Mais de um pagamento registrado para o mesmo pedido.
+- Categorias vazias, preços inválidos e estoques com valores negativos ou não inteiros nos produtos.
 
 ## 10. Organização e controle de versão
 
