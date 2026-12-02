@@ -7,7 +7,8 @@ export async function relatorioProdutosComEstoque() {
         `SELECT id, nome, categoria, preco, estoque
          FROM produtos
          WHERE estoque > 0
-         ORDER BY nome`
+         ORDER BY nome
+         LIMIT 5`
     );
 
     return resultado.rows;
