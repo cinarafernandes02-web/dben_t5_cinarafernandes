@@ -1,3 +1,4 @@
+
 import { Produto } from "./types";
 import { conexao } from "./config/database";
 
@@ -43,12 +44,16 @@ export function cadastrarProduto(novoProduto: Produto): void {
     throw new Error("O nome não pode ficar vazio.");
   }
 
-  if (novoProduto.preco <= 0) {
-    throw new Error("O preço deve ser maior que zero.");
+  if (novoProduto.categoria.trim() === "") {
+    throw new Error("A categoria não pode ficar vazia.");
   }
 
-  if (novoProduto.estoque < 0) {
-    throw new Error("O estoque não pode ser negativo.");
+  if (!Number.isFinite(novoProduto.preco) || novoProduto.preco <= 0) {
+    throw new Error("O preço deve ser um número válido maior que zero.");
+  }
+
+  if (!Number.isInteger(novoProduto.estoque) || novoProduto.estoque < 0) {
+    throw new Error("O estoque deve ser um número inteiro igual ou maior que zero.");
   }
 
   produtos.push(novoProduto);
@@ -56,6 +61,10 @@ export function cadastrarProduto(novoProduto: Produto): void {
 
 // Atualiza os dados de um produto existente.
 export function atualizarProduto(id: number, novosDados: Produto): void {
+  if (!Number.isInteger(id) || id <= 0) {
+    throw new Error("O ID do produto deve ser um número inteiro maior que zero.");
+  }
+
   const indice = produtos.findIndex((produto) => produto.id === id);
 
   if (indice === -1) {
@@ -66,12 +75,16 @@ export function atualizarProduto(id: number, novosDados: Produto): void {
     throw new Error("O nome não pode ficar vazio.");
   }
 
-  if (novosDados.preco <= 0) {
-    throw new Error("O preço deve ser maior que zero.");
+  if (novosDados.categoria.trim() === "") {
+    throw new Error("A categoria não pode ficar vazia.");
   }
 
-  if (novosDados.estoque < 0) {
-    throw new Error("O estoque não pode ser negativo.");
+  if (!Number.isFinite(novosDados.preco) || novosDados.preco <= 0) {
+    throw new Error("O preço deve ser um número válido maior que zero.");
+  }
+
+  if (!Number.isInteger(novosDados.estoque) || novosDados.estoque < 0) {
+    throw new Error("O estoque deve ser um número inteiro igual ou maior que zero.");
   }
 
   // O ID original é mantido para não alterar o identificador.
@@ -91,124 +104,132 @@ export function removerProduto(id: number): void {
 
 // Lista os produtos cadastrados no banco.
 export async function listarProdutosBanco(): Promise<Produto[]> {
-    const resultado = await conexao.query(
-        "SELECT id, nome, categoria, preco, estoque FROM produtos ORDER BY id"
-    );
+  const resultado = await conexao.query(
+    "SELECT id, nome, categoria, preco, estoque FROM produtos ORDER BY id"
+  );
 
-    return resultado.rows.map((produto) => ({
-        ...produto,
-        preco: Number(produto.preco)
-    }));
+  return resultado.rows.map((produto) => ({
+    ...produto,
+    preco: Number(produto.preco)
+  }));
 }
 
 // Busca um produto pelo ID.
 export async function buscarProdutoPorIdBanco(
-    id: number
+  id: number
 ): Promise<Produto | null> {
-    const resultado = await conexao.query(
-        "SELECT id, nome, categoria, preco, estoque FROM produtos WHERE id = $1",
-        [id]
-    );
+  const resultado = await conexao.query(
+    "SELECT id, nome, categoria, preco, estoque FROM produtos WHERE id = $1",
+    [id]
+  );
 
-    if (resultado.rows.length === 0) {
-        return null;
-    }
+  if (resultado.rows.length === 0) {
+    return null;
+  }
 
-    return {
-        ...resultado.rows[0],
-        preco: Number(resultado.rows[0].preco)
-    };
+  return {
+    ...resultado.rows[0],
+    preco: Number(resultado.rows[0].preco)
+  };
 }
 
 // Filtra produtos por categoria.
 export async function filtrarPorCategoriaBanco(
-    categoria: string
+  categoria: string
 ): Promise<Produto[]> {
-    const resultado = await conexao.query(
-        "SELECT id, nome, categoria, preco, estoque FROM produtos WHERE LOWER(categoria) = LOWER($1)",
-        [categoria]
-    );
+  const resultado = await conexao.query(
+    "SELECT id, nome, categoria, preco, estoque FROM produtos WHERE LOWER(categoria) = LOWER($1)",
+    [categoria]
+  );
 
-    return resultado.rows.map((produto) => ({
-        ...produto,
-        preco: Number(produto.preco)
-    }));
+  return resultado.rows.map((produto) => ({
+    ...produto,
+    preco: Number(produto.preco)
+  }));
 }
 
 // Cadastra um produto no banco.
 export async function cadastrarProdutoBanco(
-    produto: Produto
+  produto: Produto
 ): Promise<Produto> {
 
-    if (produto.categoria.trim() === "") {
-        throw new Error("A categoria não pode ficar vazia.");
-    }
+  if (produto.nome.trim() === "") {
+    throw new Error("O nome não pode ficar vazio.");
+  }
 
-    if (produto.nome.trim() === "") {
-        throw new Error("O nome não pode ficar vazio.");
-    }
+  if (produto.categoria.trim() === "") {
+    throw new Error("A categoria não pode ficar vazia.");
+  }
 
-    if (produto.preco <= 0) {
-        throw new Error("O preço deve ser maior que zero.");
-    }
+  if (!Number.isFinite(produto.preco) || produto.preco <= 0) {
+    throw new Error("O preço deve ser um número válido maior que zero.");
+  }
 
-    if (produto.estoque < 0) {
-        throw new Error("O estoque não pode ser negativo.");
-    }
+  if (!Number.isInteger(produto.estoque) || produto.estoque < 0) {
+    throw new Error("O estoque deve ser um número inteiro igual ou maior que zero.");
+  }
 
-    const resultado = await conexao.query(
-        "INSERT INTO produtos (nome, categoria, preco, estoque) VALUES ($1, $2, $3, $4) RETURNING id, nome, categoria, preco, estoque",
-        [produto.nome.trim(), produto.categoria.trim(), produto.preco, produto.estoque]
-    );
+  const resultado = await conexao.query(
+    "INSERT INTO produtos (nome, categoria, preco, estoque) VALUES ($1, $2, $3, $4) RETURNING id, nome, categoria, preco, estoque",
+    [produto.nome.trim(), produto.categoria.trim(), produto.preco, produto.estoque]
+  );
 
-    return {
-        ...resultado.rows[0],
-        preco: Number(resultado.rows[0].preco)
-    };
+  return {
+    ...resultado.rows[0],
+    preco: Number(resultado.rows[0].preco)
+  };
 }
 
 // Atualiza um produto no banco.
 export async function atualizarProdutoBanco(
-    id: number,
-    produto: Produto
+  id: number,
+  produto: Produto
 ): Promise<Produto> {
 
-    if (produto.nome.trim() === "") {
-        throw new Error("O nome não pode ficar vazio.");
-    }
+  if (!Number.isInteger(id) || id <= 0) {
+    throw new Error("O ID do produto deve ser um número inteiro maior que zero.");
+  }
 
-    if (produto.preco <= 0) {
-        throw new Error("O preço deve ser maior que zero.");
-    }
+  if (produto.nome.trim() === "") {
+    throw new Error("O nome não pode ficar vazio.");
+  }
 
-    if (produto.estoque < 0) {
-        throw new Error("O estoque não pode ser negativo.");
-    }
+  if (produto.categoria.trim() === "") {
+    throw new Error("A categoria não pode ficar vazia.");
+  }
 
-    const resultado = await conexao.query(
-        "UPDATE produtos SET nome = $1, categoria = $2, preco = $3, estoque = $4 WHERE id = $5 RETURNING id, nome, categoria, preco, estoque",
-        [produto.nome.trim(), produto.categoria.trim(), produto.preco, produto.estoque, id]
-    );
+  if (!Number.isFinite(produto.preco) || produto.preco <= 0) {
+    throw new Error("O preço deve ser um número válido maior que zero.");
+  }
 
-    if (resultado.rows.length === 0) {
-        throw new Error("Produto não encontrado.");
-    }
+  if (!Number.isInteger(produto.estoque) || produto.estoque < 0) {
+    throw new Error("O estoque deve ser um número inteiro igual ou maior que zero.");
+  }
 
-    return {
-        ...resultado.rows[0],
-        preco: Number(resultado.rows[0].preco)
-    };
+  const resultado = await conexao.query(
+    "UPDATE produtos SET nome = $1, categoria = $2, preco = $3, estoque = $4 WHERE id = $5 RETURNING id, nome, categoria, preco, estoque",
+    [produto.nome.trim(), produto.categoria.trim(), produto.preco, produto.estoque, id]
+  );
+
+  if (resultado.rows.length === 0) {
+    throw new Error("Produto não encontrado.");
+  }
+
+  return {
+    ...resultado.rows[0],
+    preco: Number(resultado.rows[0].preco)
+  };
 }
 
 // Remove um produto pelo ID.
 export async function removerProdutoBanco(id: number): Promise<void> {
 
-    const resultado = await conexao.query(
-        "DELETE FROM produtos WHERE id = $1 RETURNING id",
-        [id]
-    );
+  const resultado = await conexao.query(
+    "DELETE FROM produtos WHERE id = $1 RETURNING id",
+    [id]
+  );
 
-    if (resultado.rows.length === 0) {
-        throw new Error("Produto não encontrado.");
-    }
+  if (resultado.rows.length === 0) {
+    throw new Error("Produto não encontrado.");
+  }
 }
