@@ -7,8 +7,16 @@ export async function registrarPagamentoBanco(
     formaPagamento: string
 ): Promise<void> {
 
-    if (valor <= 0) {
-        throw new Error("O valor do pagamento deve ser maior que zero.");
+    if (!Number.isInteger(pedidoId) || pedidoId <= 0) {
+        throw new Error("O ID do pedido deve ser um número inteiro positivo.");
+    }
+
+    if (!Number.isFinite(valor) || valor <= 0) {
+        throw new Error("O valor do pagamento deve ser um número válido maior que zero.");
+    }
+
+    if (typeof formaPagamento !== "string") {
+        throw new Error("A forma de pagamento deve ser informada como texto.");
     }
 
     const formasPermitidas = ["cartão", "boleto", "pix"];

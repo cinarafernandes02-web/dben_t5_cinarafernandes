@@ -7,8 +7,7 @@ import {
 import {
     listarProdutosBanco,
     cadastrarProdutoBanco,
-    buscarProdutoPorIdBanco
-} from "./produtos";
+    } from "./produtos";
 import {
     registrarEntradaEstoqueBanco,
     listarMovimentacoesEstoqueBanco
@@ -19,7 +18,10 @@ import {
     buscarItensPedidoBanco,
     cancelarPedidoBanco
 } from "./pedidos";
-import { registrarPagamentoBanco } from "./pagamentos";
+import {
+    registrarPagamentoBanco,
+    listarPagamentosBanco
+} from "./pagamentos";
 import { ItemCarrinho } from "./types";
 import { listarCarrinhoComSubtotais } from "./carrinho";
 import {
@@ -121,21 +123,22 @@ async function executarSistema() {
             [{ produtoId: produto.id, quantidade: 1 }]
         );
 
-        const produtoAtualizado = await buscarProdutoPorIdBanco(
-            produto.id
+        const resultadoPedido = await conexao.query(
+            "SELECT total FROM pedidos WHERE id = $1",
+            [novoPedidoId]
         );
 
-        if (!produtoAtualizado) {
-            throw new Error("Produto não encontrado.");
-        }
+        const totalPedido = Number(resultadoPedido.rows[0].total);
 
         await registrarPagamentoBanco(
             novoPedidoId,
-            produtoAtualizado.preco,
+            totalPedido,
             "PIX"
         );
 
         console.log("Pagamento registrado com sucesso.");
+        console.log("\nPagamentos cadastrados:");
+        console.table(await listarPagamentosBanco());
 
         // 8. Listar pedidos e movimentações
         console.log("\n8. Pedidos cadastrados:");
