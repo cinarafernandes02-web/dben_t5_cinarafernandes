@@ -1,18 +1,39 @@
-
-import { Produto } from "./types";
+import { Produto, ProdutoModel } from "./types";
 import { conexao } from "./config/database";
 
 // Dados iniciais de produtos da papelaria.
 let produtos: Produto[] = [
-  { id: 1, nome: "Caderno", categoria: "Cadernos", preco: 20, estoque: 10 },
-  { id: 2, nome: "Caneta azul", categoria: "Canetas", preco: 3, estoque: 30 },
-  { id: 3, nome: "Lápis", categoria: "Lápis", preco: 2, estoque: 25 },
-  { id: 4, nome: "Marca-texto", categoria: "Canetas", preco: 5, estoque: 12 }
+  new ProdutoModel(1, "Caderno", "Cadernos", 20, 10),
+  new ProdutoModel(2, "Caneta azul", "Canetas", 3, 30),
+  new ProdutoModel(3, "Lápis", "Lápis", 2, 25),
+  new ProdutoModel(4, "Marca-texto", "Canetas", 5, 12)
 ];
 
 // Mostra todos os produtos.
 export function listarProdutos(): Produto[] {
   return produtos;
+}
+
+// Calcula o subtotal de um produto inicial.
+export function calcularSubtotalProduto(
+  id: number,
+  quantidade: number
+): number {
+  const produto = produtos.find((item) => item.id === id);
+
+  if (!produto) {
+    throw new Error("Produto não encontrado.");
+  }
+
+  if (!Number.isInteger(quantidade) || quantidade <= 0) {
+    throw new Error("A quantidade deve ser um número inteiro maior que zero.");
+  }
+
+  if (!(produto instanceof ProdutoModel)) {
+    throw new Error("Produto não utiliza o modelo esperado.");
+  }
+
+  return produto.calcularSubtotal(quantidade);
 }
 
 // Procura um produto pelo ID.

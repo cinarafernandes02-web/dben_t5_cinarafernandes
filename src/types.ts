@@ -38,4 +38,8 @@ export class ProdutoModel implements Produto {
         public preco: number,
         public estoque: number
     ) {}
+
+    calcularSubtotal(quantidade: number): number {
+        return this.preco * quantidade;
+    }
 }
