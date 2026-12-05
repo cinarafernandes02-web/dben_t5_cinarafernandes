@@ -182,7 +182,11 @@ O desenvolvimento foi realizado de forma individual, com implementação e revis
 
 O Git foi utilizado para organizar as alterações, registrar o histórico de commits e separar o desenvolvimento em branches.
 
-Não foi utilizado um quadro Kanban externo durante o desenvolvimento.
+Foi criado um quadro Kanban no GitHub Projects durante a etapa de organização e finalização do projeto, para registrar as funcionalidades concluídas e acompanhar as atividades pendentes.
+
+O quadro está organizado nas etapas A fazer, Em andamento, Em revisão e Concluído.
+
+Link do Kanban: https://github.com/users/cinarafernandes02-web/projects/3/views/1
 
 ## 11. Considerações finais
 
