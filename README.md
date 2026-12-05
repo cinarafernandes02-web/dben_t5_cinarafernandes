@@ -39,7 +39,7 @@ O projeto utiliza PostgreSQL e possui seis tabelas:
 | Tabela | Finalidade |
 |---|---|
 | `clientes` | Armazena nome, e-mail e CPF dos clientes, com e-mail e CPF únicos. |
-| `produtos` | Armazena os produtos e seus estoques. |
+| `produtos` | Armazena os dados dos produtos, enquanto a tabela estoque registra as quantidades e movimentações. |
 | `pedidos` | Registra os pedidos realizados. |
 | `estoque` | Registra as movimentações de estoque. |
 | `itens_pedido` | Armazena os produtos de cada pedido. |
@@ -88,6 +88,7 @@ Para executar a aplicação:
 ```bash
 npm start
 ```
+**Atenção:** a execução da demonstração realiza operações no banco de dados, como movimentações de estoque, criação de pedidos e registro de pagamentos. Cada nova execução pode gerar novos registros. Recomenda-se utilizar um banco de dados destinado a testes.
 
 ## 6. Relatórios disponíveis
 
@@ -97,7 +98,7 @@ O sistema disponibiliza relatórios de:
 - Produtos sem estoque.
 - Total de pedidos e valores gastos por cliente.
 - Quantidade vendida por produto.
-- Pedidos pendentes de pagamento.
+- Pagamentos pendentes.
 
 ## 7. Estrutura do projeto
 
@@ -123,7 +124,8 @@ PAPELARIA-CRIATIVA/
 │   ├── teste-clientes.ts
 │   ├── teste-conexao.ts
 │   ├── teste-pagamentos.ts
-│   └── teste-produtos.ts
+│   ├── teste-produtos.ts
+│   └── teste-produto-model.ts
 │
 ├── .env (criado localmente; não enviado ao GitHub)
 ├── .gitignore
@@ -154,7 +156,7 @@ Durante a demonstração, foram verificadas as seguintes operações:
 - Criação de pedido com sucesso.
 - Rejeição de pedido por estoque insuficiente.
 - Cancelamento de pedido e restauração do estoque.
-- Registro de pagamento com sucesso.
+- Registro de pagamento com status pendente.
 - Exibição dos pagamentos cadastrados.
 
 Os identificadores e valores apresentados podem variar conforme os dados existentes no banco de dados.
