@@ -184,7 +184,9 @@ O desenvolvimento foi realizado de forma individual, com implementação e revis
 
 O Git foi utilizado para organizar as alterações, registrar o histórico de commits e separar o desenvolvimento em branches.
 
-Não foi utilizado um quadro Kanban externo durante o desenvolvimento.
+Também foi criado um quadro Kanban no GitHub Projects para organizar as atividades da etapa de finalização do projeto, utilizando as etapas A fazer, Em andamento, Em revisão e Concluído.
+
+**Quadro Kanban:** [Papelaria Criativa — Projeto Final SENAI T5](https://github.com/users/cinarafernandes02-web/projects/3/views/1)
 
 ## 11. Considerações finais
 
