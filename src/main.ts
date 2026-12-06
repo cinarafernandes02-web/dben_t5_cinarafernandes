@@ -97,17 +97,7 @@
             console.log("Itens do pedido:");
             console.table(await buscarItensPedidoBanco(pedidoId));
 
-            // 5. Testar pedido com estoque insuficiente
-            console.log("\n5. Teste de estoque insuficiente:");
-
-            try {
-                await criarPedidoBanco(cliente.id, [
-                    { produtoId: produto.id, quantidade: 999999 }
-                ]);
-            } catch (erro) {
-                console.log("Erro esperado:", (erro as Error).message);
-            }
-
+            
             // 5. Testes de validação e erros tratados
         console.log("\n5. Testes de erros tratados:");
 
