@@ -1,10 +1,10 @@
 
-import { conexao } from "./config/database";
+import { conexao } from "../config/database";
 import {
     cadastrarProdutoBanco,
     atualizarProdutoBanco,
     removerProdutoBanco
-} from "./produtos";
+} from "../produtos";
 
 async function testarProdutos() {
     let produtoTemporarioId: number | null = null;

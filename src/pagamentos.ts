@@ -1,6 +1,5 @@
 import { conexao } from "./config/database";
 
-
 export async function registrarPagamentoBanco(
     pedidoId: number,
     valor: number,
@@ -20,7 +19,6 @@ export async function registrarPagamentoBanco(
     }
 
     const formasPermitidas = ["cartão", "boleto", "pix"];
-
     const forma = formaPagamento.trim().toLowerCase();
 
     if (!formasPermitidas.includes(forma)) {
@@ -28,12 +26,16 @@ export async function registrarPagamentoBanco(
     }
 
     const pedido = await conexao.query(
-        "SELECT id, total FROM pedidos WHERE id = $1",
+        "SELECT id, total, status FROM pedidos WHERE id = $1",
         [pedidoId]
     );
 
     if (pedido.rowCount === 0) {
         throw new Error("Pedido não encontrado.");
+    }
+
+    if (pedido.rows[0].status === "cancelado") {
+        throw new Error("Não é possível registrar pagamento para um pedido cancelado.");
     }
 
     if (Number(pedido.rows[0].total) !== valor) {
@@ -56,7 +58,6 @@ export async function registrarPagamentoBanco(
         [pedidoId, valor, forma, "pendente"]
     );
 }
-
 
 export async function listarPagamentosBanco() {
     const resultado = await conexao.query(

@@ -103,3 +103,32 @@ export async function listarMovimentacoesEstoqueBanco() {
 
     return resultado.rows;
 }
+
+// Consulta a quantidade atual em estoque de um produto.
+export async function consultarEstoqueProdutoBanco(
+    produtoId: number
+): Promise<number> {
+    if (!Number.isInteger(produtoId) || produtoId <= 0) {
+        throw new Error("O ID do produto deve ser um número inteiro maior que zero.");
+    }
+
+    const resultado = await conexao.query(
+        "SELECT estoque FROM produtos WHERE id = $1",
+        [produtoId]
+    );
+
+    if (resultado.rows.length === 0) {
+        throw new Error("Produto não encontrado.");
+    }
+
+    return resultado.rows[0].estoque;
+}
+
+// Lista todos os produtos com suas respectivas quantidades em estoque.
+export async function listarProdutosComEstoqueBanco() {
+    const resultado = await conexao.query(
+        "SELECT id, nome, categoria, estoque FROM produtos ORDER BY id"
+    );
+
+    return resultado.rows;
+}

@@ -1,5 +1,5 @@
-import { conexao } from "./config/database";
-import { registrarPagamentoBanco } from "./pagamentos";
+import { conexao } from "../config/database";
+import { registrarPagamentoBanco } from "../pagamentos";
 
 async function testarPagamentos() {
     try {

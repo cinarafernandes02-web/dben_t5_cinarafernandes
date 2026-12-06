@@ -43,3 +43,32 @@ export class ProdutoModel implements Produto {
         return this.preco * quantidade;
     }
 }
+
+// Classe que representa um cliente
+export class ClienteModel implements Cliente {
+    constructor(
+        public id: number,
+        public nome: string,
+        public email: string,
+        public cpf: string
+    ) {}
+
+    obterResumo(): string {
+        return `${this.nome} (CPF: ${this.cpf}) - ${this.email}`;
+    }
+}
+
+// Classe que representa um pedido
+export class PedidoModel implements Pedido {
+    constructor(
+        public id: number,
+        public clienteId: number,
+        public itens: ItemCarrinho[],
+        public total: number,
+        public data: string
+    ) {}
+
+    quantidadeTotalItens(): number {
+        return this.itens.reduce((soma, item) => soma + item.quantidade, 0);
+    }
+}

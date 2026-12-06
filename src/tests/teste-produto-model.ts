@@ -1,4 +1,4 @@
-import { calcularSubtotalProduto } from "./produtos";
+import { calcularSubtotalProduto } from "../produtos";
 
 console.log(
     "Subtotal de 2 cadernos:",

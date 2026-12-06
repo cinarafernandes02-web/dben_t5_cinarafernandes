@@ -1,4 +1,4 @@
-import { conexao } from "./config/database";
+import { conexao } from "../config/database";
 
 async function testarConexao() {
     try {
