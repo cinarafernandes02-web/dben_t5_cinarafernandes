@@ -1,14 +1,16 @@
 {
   "name": "papelaria-criativa-t5",
   "version": "1.0.0",
-  "description": "Mini-projeto de papelaria - Aula 01",
+  "description": "Virtual Store Manager - Projeto Avaliativo Módulo 1",
   "scripts": {
+    "dev": "ts-node src/main.ts",
     "build": "tsc",
     "start": "node dist/main.js"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/pg": "^8.23.1",
+    "ts-node": "^10.9.2",
     "typescript": "^5.8.0"
   },
   "dependencies": {

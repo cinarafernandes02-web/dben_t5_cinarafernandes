@@ -1,10 +1,10 @@
 
-import { conexao } from "./config/database";
+import { conexao } from "../config/database";
 import {
     cadastrarClienteBanco,
     atualizarClienteBanco,
     removerClienteBanco
-} from "./clientes";
+} from "../clientes";
 
 async function testarCadastroClientes() {
     let clienteTemporarioId: number | null = null;

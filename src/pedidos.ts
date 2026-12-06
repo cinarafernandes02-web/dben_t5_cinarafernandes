@@ -11,13 +11,22 @@ export async function criarPedidoBanco(
     }
 
     if (!Number.isInteger(clienteId) || clienteId <= 0) {
-    throw new Error("O ID do cliente deve ser um número inteiro maior que zero.");
-}
+        throw new Error("O ID do cliente deve ser um número inteiro maior que zero.");
+    }
 
     const banco = await conexao.connect();
 
     try {
         await banco.query("BEGIN");
+
+        const clienteExiste = await banco.query(
+            "SELECT id FROM clientes WHERE id = $1",
+            [clienteId]
+        );
+
+        if (clienteExiste.rowCount === 0) {
+            throw new Error("Cliente não encontrado.");
+        }
 
         const pedido = await banco.query(
             "INSERT INTO pedidos (cliente_id, status, total) VALUES ($1, $2, $3) RETURNING id",
@@ -30,8 +39,8 @@ export async function criarPedidoBanco(
         for (const item of itens) {
 
             if (!Number.isInteger(item.produtoId) || item.produtoId <= 0) {
-    throw new Error("O ID do produto deve ser um número inteiro maior que zero.");
-}
+                throw new Error("O ID do produto deve ser um número inteiro maior que zero.");
+            }
 
             if (!Number.isInteger(item.quantidade) || item.quantidade <= 0) {
                 throw new Error("Quantidade inválida no pedido.");
@@ -127,12 +136,11 @@ export async function buscarItensPedidoBanco(pedidoId: number) {
     return resultado.rows;
 }
 
-
 export async function cancelarPedidoBanco(
     pedidoId: number
 ): Promise<void> {
 
-        if (!Number.isInteger(pedidoId) || pedidoId <= 0) {
+    if (!Number.isInteger(pedidoId) || pedidoId <= 0) {
         throw new Error("O ID do pedido deve ser um número inteiro maior que zero.");
     }
 
@@ -186,4 +194,3 @@ export async function cancelarPedidoBanco(
         banco.release();
     }
 }
-

@@ -1,12 +1,12 @@
 
-import { conexao } from "./config/database";
+import { conexao } from "../config/database";
 import {
     relatorioProdutosComEstoque,
     relatorioProdutosSemEstoque,
     relatorioPedidosPorCliente,
     relatorioQuantidadeVendidaPorProduto,
     relatorioPedidosPendentesPagamento
-} from "./relatorios";
+} from "../relatorios";
 
 async function testarRelatorios() {
     try {
