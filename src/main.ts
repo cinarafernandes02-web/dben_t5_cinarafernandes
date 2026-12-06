@@ -23,7 +23,10 @@
         listarPagamentosBanco
     } from "./pagamentos";
     import { ItemCarrinho } from "./types";
-    import { listarCarrinhoComSubtotais } from "./carrinho";
+    import {
+        listarCarrinhoComSubtotais,
+        calcularTotalCarrinho
+    } from "./carrinho";
     import {
         relatorioProdutosComEstoque,
         relatorioProdutosSemEstoque,
@@ -87,6 +90,10 @@
 
             console.log("\n4. Carrinho com subtotais:");
             console.table(await listarCarrinhoComSubtotais(itens));
+
+            const totalCarrinho = await calcularTotalCarrinho(itens);
+
+            console.log("Total geral do carrinho: R$", totalCarrinho.toFixed(2));
 
             const pedidoId = await criarPedidoBanco(
                 cliente.id,
