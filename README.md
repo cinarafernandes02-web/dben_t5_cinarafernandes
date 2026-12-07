@@ -23,7 +23,7 @@ O projeto permite gerenciar clientes, produtos, estoque, carrinho, pedidos e pag
 - Cadastro, consulta, atualização e remoção de clientes, com CPF obrigatório e único.
 - Cadastro, consulta, atualização e remoção de produtos.
 - Busca de produtos por ID, nome e categoria.
-- Gerenciamento do carrinho com cálculo de subtotais.
+- Gerenciamento do carrinho com cálculo de subtotais por item e total geral.
 - Registro de entradas e saídas de estoque.
 - Criação e listagem de pedidos.
 - Verificação de disponibilidade de estoque durante os pedidos.
@@ -45,7 +45,7 @@ O projeto utiliza PostgreSQL e possui seis tabelas:
 | `itens_pedido` | Armazena os produtos de cada pedido. |
 | `pagamentos` | Registra os pagamentos dos pedidos. |
 
-O arquivo `database/schema.sql` contém o script de criação das tabelas, chaves primárias e relacionamentos.
+O arquivo `database/schema.sql` contém o script de criação da estrutura do banco de dados.
 
 ### Configuração do banco
 
@@ -73,6 +73,8 @@ Substitua os valores de usuário e senha pelos dados da sua instalação do Post
 
 No terminal, dentro da pasta do projeto, execute:
 
+Para instalar as dependências:
+
 ```bash
 npm install
 ```
@@ -88,6 +90,7 @@ Para executar a aplicação:
 ```bash
 npm start
 ```
+Executa a demonstração e utiliza o banco PostgreSQL
 
 ## 6. Relatórios disponíveis
 
@@ -102,23 +105,20 @@ O sistema disponibiliza relatórios de:
 ## 7. Estrutura do projeto
 
 ```text
-papelaria-criativa-aula01/
-│
+dben_t5_cinarafernandes/
 ├── database/
 │   └── schema.sql
-│
 ├── src/
 │   ├── config/
 │   │   └── database.ts
-│   │
 │   ├── tests/
 │   │   ├── teste-cadastro-clientes.ts
+│   │   ├── teste-carrinho.ts
 │   │   ├── teste-clientes.ts
 │   │   ├── teste-conexao.ts
 │   │   ├── teste-pagamentos.ts
 │   │   ├── teste-produto-model.ts
 │   │   └── teste-produtos.ts
-│   │
 │   ├── carrinho.ts
 │   ├── clientes.ts
 │   ├── estoque.ts
@@ -128,14 +128,90 @@ papelaria-criativa-aula01/
 │   ├── produtos.ts
 │   ├── relatorios.ts
 │   └── types.ts
-│
-├── .env
 ├── .gitignore
 ├── package.json
 ├── package-lock.json
-├── README.md
-└── tsconfig.json
+├── tsconfig.json
+└── README.md
 ```
+
+### 7.1. Estrutura do banco de dados
+
+O projeto utiliza PostgreSQL, com o schema `public`.
+
+O banco de dados possui seis tabelas:
+
+**Clientes (`clientes`)**
+
+| Campo | Tipo |
+|---|---|
+| id | INTEGER |
+| nome | VARCHAR |
+| email | VARCHAR |
+| cpf | VARCHAR |
+
+**Produtos (`produtos`)**
+
+| Campo | Tipo |
+|---|---|
+| id | INTEGER |
+| nome | VARCHAR |
+| categoria | VARCHAR |
+| preco | NUMERIC |
+| estoque | INTEGER |
+
+**Pedidos (`pedidos`)**
+
+| Campo | Tipo |
+|---|---|
+| id | INTEGER |
+| cliente_id | INTEGER |
+| data_pedido | TIMESTAMP |
+| status | VARCHAR |
+| total | NUMERIC |
+
+**Estoque (`estoque`)**
+
+| Campo | Tipo |
+|---|---|
+| id | INTEGER |
+| produto_id | INTEGER |
+| tipo | VARCHAR |
+| quantidade | INTEGER |
+| data_movimentacao | TIMESTAMP |
+
+**Itens do pedido (`itens_pedido`)**
+
+| Campo | Tipo |
+|---|---|
+| id | INTEGER |
+| pedido_id | INTEGER |
+| produto_id | INTEGER |
+| quantidade | INTEGER |
+| preco_unitario | NUMERIC |
+
+**Pagamentos (`pagamentos`)**
+
+| Campo | Tipo |
+|---|---|
+| id | INTEGER |
+| pedido_id | INTEGER |
+| valor | NUMERIC |
+| forma_pagamento | VARCHAR |
+| status | VARCHAR |
+| data_pagamento | TIMESTAMP |
+
+### 7.2. Relacionamentos entre as tabelas
+
+O banco possui cinco chaves estrangeiras:
+
+- `pedidos.cliente_id` → `clientes.id`
+- `estoque.produto_id` → `produtos.id`
+- `itens_pedido.pedido_id` → `pedidos.id`
+- `itens_pedido.produto_id` → `produtos.id`
+- `pagamentos.pedido_id` → `pedidos.id`
+
+Esses relacionamentos conectam clientes, pedidos, produtos, movimentações de estoque, itens dos pedidos e pagamentos.
 
 ## 8. Demonstração
 
@@ -144,6 +220,7 @@ O arquivo `src/main.ts` apresenta a execução das principais funcionalidades do
 - Cadastro ou localização de cliente e produto de demonstração.
 - Entrada de estoque.
 - Criação de pedido e cálculo de subtotais.
+- Exibição do total geral do carrinho.
 - Verificação de estoque insuficiente.
 - Cancelamento de pedido e restauração do estoque.
 - Registro de pagamento.
@@ -167,10 +244,11 @@ Os identificadores e valores apresentados podem variar conforme os dados existen
 
 O projeto possui validações para evitar operações inválidas, como:
 
-- IDs inválidos.
+- IDs inválidos nas atualizações.
 - Quantidades e valores incorretos.
 - Cadastro de clientes com e-mails duplicados.
 - CPF obrigatório, com 11 números e sem duplicidade entre clientes.
+- Atualizações de clientes utilizando CPF ou e-mail já pertencentes a outro cadastro.
 - Pedidos sem itens.
 - Pedidos com estoque insuficiente.
 - Pagamentos com valores diferentes do total do pedido.
